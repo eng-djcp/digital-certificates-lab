@@ -1,0 +1,59 @@
+name: Check lab step
+
+on:
+  push:
+    branches: [main]
+    paths: ["evidence/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    if: ${{ !github.event.repository.is_template }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate evidence and post the next step
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const { owner, repo } = context.repo;
+            const read = f => fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : null;
+
+            const issues = await github.paginate(github.rest.issues.listForRepo, { owner, repo, state: 'open', per_page: 100 });
+            const issue = issues.find(i => i.title === 'Digital Certificates Lab' && !i.pull_request);
+            if (!issue) { core.info('Lab issue not found yet.'); return; }
+
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: issue.number, per_page: 100 });
+            const posted = m => comments.some(c => c.body.includes(m));
+            const say = body => github.rest.issues.createComment({ owner, repo, issue_number: issue.number, body });
+
+            const steps = [
+              { n: 1, file: 'evidence/step1-verify.txt', next: '.github/steps/2-anatomy.md', marker: '<!-- step2 -->',
+                tests: [[/server\.crt: OK/, '`server.crt: OK`']] },
+              { n: 2, file: 'evidence/step2-fields.txt', next: '.github/steps/3-test.md', marker: '<!-- step3 -->',
+                tests: [[/subject=/i, '`subject=`'], [/issuer=/i, '`issuer=`'], [/notAfter=/i, '`notAfter=`'], [/Fingerprint=/i, 'the fingerprint']] },
+              { n: 3, file: 'evidence/step3-test.txt', next: '.github/steps/4-finish.md', marker: '<!-- finish -->',
+                tests: [[/HTTP 200/, '`HTTP 200`'], [/SSL certificate problem/i, '`SSL certificate problem`']] },
+            ];
+
+            for (const s of steps) {
+              if (posted(s.marker)) continue;            // already passed
+              const text = read(s.file);
+              if (text === null) return;                 // student has not reached this step yet
+              const missing = s.tests.filter(([re]) => !re.test(text)).map(([, label]) => label);
+              if (missing.length) {
+                await say(`⚠️ Step ${s.n} evidence is not complete yet. \`${s.file}\` should contain: ${missing.join(', ')}. ` +
+                          'Run the commands again, then commit and push.');
+                return;
+              }
+              await say(fs.readFileSync(s.next, 'utf8'));
+              if (s.n === 3) {
+                await github.rest.issues.update({ owner, repo, issue_number: issue.number, state: 'closed', state_reason: 'completed' });
+              }
+              return;                                    // one step per push
+            }

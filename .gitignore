@@ -1,0 +1,5 @@
+# Lab artifacts: never commit keys or certificates
+*.key
+*.crt
+*.csr
+*.srl
