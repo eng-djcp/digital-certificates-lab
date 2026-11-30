@@ -3,7 +3,7 @@
 A certificate binds a **public key** to an **identity**, and a **certificate authority (CA)** signs it.
 You will play both roles: first create a small CA, then a server certificate that the CA signs.
 
-Open your codespace terminal and run, from the repository root:
+In the codespace terminal, copy and run:
 
 ```bash
 # 1. Create a CA (key + self-signed certificate)

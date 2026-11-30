@@ -29,7 +29,8 @@ jobs:
               core.info('Lab issue already exists.');
               return;
             }
-            const intro = 'Welcome! Follow each step in a codespace (**Code** > **Codespaces** > **Create codespace on main**). ' +
-                          'After each push, the next step appears as a comment on this issue.\n\n';
+            const button = `[\![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/${owner}/${repo}?quickstart=1)`;
+            const intro = '## Open your lab\n\nSelect this button, then **Create codespace**. A terminal opens in about one minute.\n\n' +
+                          button + '\n\nAfter each push, the next step appears here as a comment.\n\n---\n\n';
             const body = intro + fs.readFileSync('.github/steps/1-create.md', 'utf8');
             await github.rest.issues.create({ owner, repo, title, body });

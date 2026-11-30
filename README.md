@@ -1,33 +1,23 @@
 # Digital Certificates Lab
 
-A short, guided lab: **create your own certificate, read its anatomy and test it.**
-About 10 minutes. Everything runs in your browser with GitHub Codespaces; nothing to install.
+Create your own certificate, read its anatomy and test it. Everything runs in your browser.
 
-## Start here
+## Start
 
-1. Select **Use this template** > **Create a new repository**.
-2. Owner: your account. Visibility: **Public**. Select **Create repository**.
-3. Wait about 30 seconds and open the **Issues** tab. Issue **#1 "Digital Certificates Lab"** has your first step.
-   - No issue after one minute? Go to **Actions** > **Start lab** > **Run workflow**.
-4. In your new repository, select **Code** > **Codespaces** > **Create codespace on main**.
-5. Follow the issue. Each time you push your evidence, the next step appears as a new comment.
+**1.** Select this button to copy the lab to your account:
 
-## What you will do
+[\![Use this template](https://img.shields.io/badge/Use%20this%20template-%E2%86%92-1f883d?style=for-the-badge&logo=github&labelColor=197935)](https://github.com/new?template_owner=eng-djcp&template_name=digital-certificates-lab&owner=%40me&name=digital-certificates-lab&description=My+digital+certificates+lab&visibility=public)
 
-| Step | You do | You learn |
-|---|---|---|
-| 1 | Create a CA and a server certificate | Key pair, certificate request (CSR), CA signature |
-| 2 | Read the certificate fields | Subject, issuer, validity, public key, signature |
-| 3 | Test it with an HTTPS server and curl | Why clients trust it, and when they refuse it |
-| ✓ | Lab complete | Recap of what you proved |
+**2.** Select **Create repository**.
 
-## Without Codespaces (Docker)
+**3.** Wait about 20 seconds, open the **Issues** tab and select **Digital Certificates Lab**. The issue guides you from there.
 
-```bash
-docker run -it --rm -v "$PWD":/lab -w /lab ubuntu:24.04 \
-  bash -c "apt-get update && apt-get install -y openssl curl && bash"
-```
+> No issue after one minute? Select **Actions** › **Start lab** › **Run workflow**.
 
-Run the commands from the issue inside the container, then commit the `evidence/` files from your machine.
+## Steps
 
-Requires OpenSSL 3.0 or later. Keys and certificates are ignored by Git; only the `evidence/` text files are committed.
+| Step | You will |
+|---|---|
+| 1 | Create a CA and a server certificate |
+| 2 | Read its fields |
+| 3 | Test it over HTTPS |
