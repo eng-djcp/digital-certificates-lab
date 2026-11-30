@@ -10,9 +10,11 @@ Create your own certificate, read its anatomy and test it. Everything runs in yo
 
 **2.** Select **Create repository**.
 
-**3.** Wait about 20 seconds, open the **Issues** tab and select **Digital Certificates Lab**. The issue guides you from there.
+**3.** In your new repository, wait about 20 seconds and select this button:
 
-> No issue after one minute? Select **Actions** › **Start lab** › **Run workflow**.
+[![Open the lab steps](https://img.shields.io/badge/Open%20the%20lab%20steps-%E2%86%92-0969da?style=for-the-badge&logo=github&labelColor=0550ae)](../../issues/1)
+
+> Page not found? Wait a few seconds and refresh. Still nothing after one minute? Select **Actions** › **Start lab** › **Run workflow**.
 
 ## Steps
 
