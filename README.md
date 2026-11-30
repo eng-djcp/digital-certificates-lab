@@ -6,7 +6,7 @@ Create your own certificate, read its anatomy and test it. Everything runs in yo
 
 **1.** Select this button to copy the lab to your account:
 
-[\![Use this template](https://img.shields.io/badge/Use%20this%20template-%E2%86%92-1f883d?style=for-the-badge&logo=github&labelColor=197935)](https://github.com/new?template_owner=eng-djcp&template_name=digital-certificates-lab&owner=%40me&name=digital-certificates-lab&description=My+digital+certificates+lab&visibility=public)
+[![Use this template](https://img.shields.io/badge/Use%20this%20template-%E2%86%92-1f883d?style=for-the-badge&logo=github&labelColor=197935)](https://github.com/new?template_owner=eng-djcp&template_name=digital-certificates-lab&owner=%40me&name=digital-certificates-lab&description=My+digital+certificates+lab&visibility=public)
 
 **2.** Select **Create repository**.
 
