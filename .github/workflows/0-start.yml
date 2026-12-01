@@ -29,5 +29,5 @@ jobs:
               return;
             }
             const button = `[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/${owner}/${repo}?quickstart=1)`;
-            const body = 'Select this button, then **Create codespace**. The lab steps open on their own.\n\n' + button;
+            const body = 'Hold **Ctrl** (**Cmd** on a Mac) and select this button, so the lab opens in a new tab and this issue stays open for your results. Then select **Create codespace**; the lab steps open on their own.\n\n' + button;
             await github.rest.issues.create({ owner, repo, title, body });
