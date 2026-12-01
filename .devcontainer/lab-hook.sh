@@ -29,7 +29,7 @@ _lab_wait_verdict() {
     if [ -n "$body" ]; then
       summary=$(printf '%s' "$body" | sed -n 's/.*<!-- summary: \(.*\) -->.*/\1/p' | head -1)
       printf '\033[0m\n\n\033[1m%s\033[0m\n' "${summary:-New message from the lab checker.}"
-      printf '   Explanation and next step: https://github.com/%s/issues/%s\n\n' "$GITHUB_REPOSITORY" "$issue"
+      printf '   Details: https://github.com/%s/issues/%s\n\n' "$GITHUB_REPOSITORY" "$issue"
       case "$summary" in ✅*) echo "$step" >> ~/.lab_done ;; esac
       return
     fi

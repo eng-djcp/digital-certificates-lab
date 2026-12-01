@@ -16,7 +16,6 @@ jobs:
     if: ${{ !github.event.repository.is_template }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
       - name: Open the lab issue with step 1
         uses: actions/github-script@v7
         with:
@@ -30,7 +29,5 @@ jobs:
               return;
             }
             const button = `[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/${owner}/${repo}?quickstart=1)`;
-            const intro = '## Open your lab\n\nSelect this button, then **Create codespace**. A terminal opens in about one minute.\n\n' +
-                          button + '\n\n---\n\n';
-            const body = intro + fs.readFileSync('.github/steps/1-create.md', 'utf8');
+            const body = 'Select this button, then **Create codespace**. The lab steps open on their own.\n\n' + button;
             await github.rest.issues.create({ owner, repo, title, body });
