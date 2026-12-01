@@ -2,8 +2,6 @@
 
 In this step you play two roles: a **certificate authority (CA)**, which vouches for identities, and a **server**, which needs a certificate. Run the commands **one at a time** in the codespace terminal. Before each one, read what it does; after it, compare your output with the expected one.
 
-> 📤 You never run `git` in this lab. When a command saves evidence, the terminal sends it for you and the checker answers here.
-
 ### 1.1 · Create the CA
 
 ```bash
@@ -71,6 +69,6 @@ openssl verify -CAfile ca.crt server.crt | tee evidence/step1-verify.txt
 
 **✔ Expected output:** `server.crt: OK`
 
-Then watch the terminal: **📤 Evidence saved and sent**, followed by **⏳ Checking step 1**. In about 30 seconds the verdict appears there, and the explanation of your output plus Step 2 appear here.
+In about 30 seconds the terminal shows **✅ Step 1 verified**, and Step 2 appears below this message.
 
 > 🤖 **Practice with Copilot (optional):** open Copilot Chat (`Ctrl+Alt+I`) and ask: *"Explain what each option of this command does: `openssl x509 -req -in server.csr -CA ca.crt -CAkey ca.key -CAcreateserial -out server.crt -days 30 -copy_extensions copy`"*

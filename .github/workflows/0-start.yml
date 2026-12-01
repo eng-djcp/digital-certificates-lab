@@ -31,6 +31,6 @@ jobs:
             }
             const button = `[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/${owner}/${repo}?quickstart=1)`;
             const intro = '## Open your lab\n\nSelect this button, then **Create codespace**. A terminal opens in about one minute.\n\n' +
-                          button + '\n\nYou never run git: your evidence is sent automatically, and the verdict, the explanation and the next step appear here.\n\n---\n\n';
+                          button + '\n\n---\n\n';
             const body = intro + fs.readFileSync('.github/steps/1-create.md', 'utf8');
             await github.rest.issues.create({ owner, repo, title, body });
