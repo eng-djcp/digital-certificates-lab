@@ -1,19 +1,9 @@
 {
   "name": "Digital Certificates Lab",
   "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
-  "features": {
-    "ghcr.io/devcontainers/features/github-cli:1": {}
-  },
-  "containerEnv": {
-    "LAB_ROOT": "${containerWorkspaceFolder}"
-  },
-  "postCreateCommand": "sudo apt-get update -qq && sudo apt-get install -y -qq openssl curl >/dev/null && echo 'source \"$LAB_ROOT/.devcontainer/lab-hook.sh\"' >> ~/.bashrc && openssl version",
+  "postCreateCommand": "command -v openssl >/dev/null && command -v curl >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq openssl curl)",
   "customizations": {
     "vscode": {
-      "extensions": [
-        "GitHub.copilot",
-        "GitHub.copilot-chat"
-      ],
       "settings": {
         "workbench.editorAssociations": {
           "STEPS.md": "vscode.markdown.preview.editor"
